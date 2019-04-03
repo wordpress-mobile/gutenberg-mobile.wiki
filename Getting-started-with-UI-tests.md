@@ -2,6 +2,10 @@
 
 We use [appium](http://appium.io/) combined with [SauceLabs](https://saucelabs.com/) as an on-device testing solution for covering writing flows using Gutenberg blocks.
 
+Appium is built on the idea that testing native apps shouldn't require including an SDK or recompiling your app. And that you should be able to use your preferred test practices, frameworks, and tools. Appium is an open source project and has made design and tool decisions to encourage a vibrant contributing community.
+
+SauceLabs is a cloud hosting platform that provides access to a variety of simulators, emulators and real devices. 
+
 ## Getting set up to run the tests
 
 ### Emulators && Simulators
