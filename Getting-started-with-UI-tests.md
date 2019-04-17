@@ -20,6 +20,8 @@ TBA
 
 ## Running the tests locally
 
+TLDR; to run the tests locally ensure metro isn't running and then run `yarn test:e2e:ios:local` and `yarn test:e2e:android:local` for the desired platform.
+
 ### Starting the Appium Server
 
 One of the Caveats to using Appium is the need for the Appium server to be running to interact with the Simulator or Device through Webdriver, as a result the appium server will need to be started before running the tests. To make the entire process easier in the `beforeAll` block of the tests an Appium instance is fired up on a default port of 4723. If you already have something running on that port and would rather not stop that you can change the port within the code that starts that up. At the moment that port number is referenced from the config located at `__device-tests__/helpers/serverConfigs.js`. The process is killed in the `afterAll` block but at the time of writing this there's a small chance  some errors might cause it not to get there so it might be best to kill the process yourself if you think something is up. 
@@ -33,9 +35,13 @@ Appium uses a config object usually referenced to as desired capabilities to con
 
 A full spec on the capabilities can be found [here](http://appium.io/docs/en/writing-running-appium/caps/) 
 
-At the moment when running locally,
+## The run process 
+
+At the moment when running locally, the app attempts to fire up an appium server and then connects to it via webdriver. Then 
 
 * on Android, a debug version of the app is bundled, built, and used. 
 * on iOS a release version is bundled built and used. 
 
 It's important to ensure that **metro is not running.** This would cause the value of the `__DEV__` variable to be true and load up the sample blocks. 
+
+The finally the test commands in the suite are executed. 
