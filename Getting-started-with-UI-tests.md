@@ -22,11 +22,20 @@ TBA
 
 ### Starting the Appium Server
 
-One of the Caveats to using Appium is the need for the Appium server to be running to interact with the Simulator or Device through Webdriver, as a result the appium server will need to be started before running the tests. To make the entire process easier in the `beforeAll` block of the tests an Appium instance is fired up on a default port of 4723. If you already have something running on that port and would rather not stop that you can change the port within the code that starts that up. At the moment that port number is referenced from the config located at `__device-tests__/helpers/serverConfigs.js`. The process is killed in the `afterAll` block but some errors might cause it not to get there so it might be best 
+One of the Caveats to using Appium is the need for the Appium server to be running to interact with the Simulator or Device through Webdriver, as a result the appium server will need to be started before running the tests. To make the entire process easier in the `beforeAll` block of the tests an Appium instance is fired up on a default port of 4723. If you already have something running on that port and would rather not stop that you can change the port within the code that starts that up. At the moment that port number is referenced from the config located at `__device-tests__/helpers/serverConfigs.js`. The process is killed in the `afterAll` block but at the time of writing this there's a small chance  some errors might cause it not to get there so it might be best to kill the process yourself if you think something is up. 
 
 ### WebDriver capabilities 
 
 Appium uses a config object usually referenced to as desired capabilities to connect to a simulator or device, these objects are currently located in `__device-tests__/helpers/caps.js` and then referenced when firing up the driver. There are two values that I think are important to know and that's
 
-- `platformVersion` which is the platform version of a connected adb device. 
-- `app` which is the absolute path to the `.app` or `.apk` file or the path relative to the **Appium root**. At the moment when running locally, these both point to the debug version of the app used after running `yarn android` or `yarn ios` for the respective platform. 
+- `platformVersion` which is the platform version of a connected adb device. e.g `9.0` for Android or `12.2` for iOS
+- `app` which is the absolute path to the `.app` or `.apk` file or the path relative to the **Appium root**. It's important to note that that when using the relative paths it's not to the project folder but to the appium server, since by default we start up appium in the project root when running the paths appear relative to the root but if you were using another instance of the Appium server the relative path would need to come from there.  
+
+A full spec on the capabilities can be found [here](http://appium.io/docs/en/writing-running-appium/caps/) 
+
+At the moment when running locally,
+
+* on Android, a debug version of the app is bundled, built, and used. 
+* on iOS a release version is bundled built and used. 
+
+It's important to ensure that **metro is not running.** This would cause the value of the `__DEV__` variable to be true and load up the sample blocks. 
