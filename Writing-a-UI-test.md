@@ -3,7 +3,7 @@ Writing a UI test? Great! 😬 This guide is here to help fill in some of the bl
 You can find our on-device UI tests in the `__device-tests__` folder and that's where all of the code for that really lives.  
 The test suite follows a sort of [Page Object Pattern](https://webdriver.io/docs/pageobjects.html), the `__device-tests__/pages/editor-page.js` manages all interactions with the pages and the `__device-tests__/gutenberg-editor.test.js` actually uses the functions made available via the Page Object `EditorPage` to drive the test cases. At the time of writing this, all the tests live there but as the suite gets large it might be better to manage different classes of tests in different files. 
 
-So what does the process for writing a test look like? Here are some steps that can help,
+So what does the process for writing a test look like? Here are some steps that I hope can help make this easier,
 
 ### First, define the scenario
 
