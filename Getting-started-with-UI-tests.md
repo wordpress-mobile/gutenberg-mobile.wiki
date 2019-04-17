@@ -30,7 +30,7 @@ One of the Caveats to using Appium is the need for the Appium server to be runni
 
 Appium uses a config object usually referenced to as desired capabilities to connect to a simulator or device, these objects are currently located in `__device-tests__/helpers/caps.js` and then referenced when firing up the driver. There are two values that I think are important to know and that's
 
-- `platformVersion` which is the platform version of a connected adb device. e.g `9.0` for Android or `12.2` for iOS
+- `platformVersion` which is the platform version of a connected adb device. e.g `9.0` for Android or `12.2` for iOS. The version used here is upper bounded by the max allowed on CI but feel free to change this value locally as needed. 
 - `app` which is the absolute path to the `.app` or `.apk` file or the path relative to the **Appium root**. It's important to note that that when using the relative paths it's not to the project folder but to the appium server, since by default we start up appium in the project root when running the paths appear relative to the root but if you were using another instance of the Appium server the relative path would need to come from there.  
 
 A full spec on the capabilities can be found [here](http://appium.io/docs/en/writing-running-appium/caps/) 
