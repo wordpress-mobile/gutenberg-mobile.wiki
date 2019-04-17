@@ -28,3 +28,4 @@ There's a few tools you have available to figure out what you need.
 
 For Android, you can fire up the app and then within Android Studio select `Tools -> Layout Inspector` which will then open up a `.li` file which you can then use to inspect various areas of the app, 
 
+![Android Studio Screenshot of a .li file](https://d.pr/free/i/anU50R)
